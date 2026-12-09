@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1677A6">
+<meta name="robots" content="noindex">
+<title>Herramientas · IA para formadores</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+  body { background: var(--fondo); }
+  .d-cab { padding: calc(20px + env(safe-area-inset-top)) 18px 14px; background: var(--foco); color: #FFFFFF; }
+  .d-cab .mono { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #CFEAF6; }
+  .d-cab h1 { margin-top: 6px; font-size: 34px; line-height: 1; letter-spacing: -.03em; }
+  .d-cab p { margin-top: 8px; font-size: 15px; color: #E6F4FA; }
+  .d-nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px; background: rgba(238, 242, 246, .96); border-bottom: 1px solid var(--linea); scrollbar-width: none; }
+  .d-nav a { flex: none; padding: 8px 12px; border-radius: 999px; background: var(--tarjeta); border: 1px solid var(--linea); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .d-nav a.actual { background: var(--foco); border-color: var(--foco); color: #FFFFFF; }
+  main { max-width: 760px; margin: 0 auto; padding: 6px 14px 40px; }
+  section { scroll-margin-top: 64px; padding-top: 18px; }
+  section > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; letter-spacing: -.01em; }
+  section > h2 .mono { font-size: 12px; color: var(--tinta-2); font-weight: 600; }
+  section > p.d-sub { margin-top: 2px; font-size: 14px; color: var(--tinta-2); }
+  section.destacada > h2 { color: var(--foco-osc); }
+  .d-lista { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+  .d-herr { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--linea); }
+  .d-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #FFFFFF; font: 700 17px var(--mono); }
+  .d-herr h3 { font-size: 18px; line-height: 1.2; }
+  .d-herr h3 small { font-size: 12px; font-weight: 600; color: var(--tinta-2); margin-left: 4px; }
+  .d-herr p { margin-top: 2px; font-size: 15px; color: var(--tinta-2); }
+  .d-enl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .d-enl a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 10px; border: 1px solid var(--linea); font-size: 14px; font-weight: 600; text-decoration: none; background: #F7FAFC; }
+  .d-enl a.web { background: var(--foco); border-color: var(--foco); color: #FFFFFF; }
+  .d-pie { margin-top: 28px; font-size: 13px; color: var(--tinta-2); }
+</style>
+</head>
+<body>
+<header class="d-cab">
+  <p class="mono">IA para formadores · 18/12/2026</p>
+  <h1>Herramientas de la charla</h1>
+  <p>Agrupadas por bloque. Enlaces oficiales: web y, cuando existe, la app.</p>
+</header>
+<nav class="d-nav" id="nav" aria-label="Bloques"></nav>
+<main id="lista"></main>
+<script>
+/* Enlaces comprobados en las páginas oficiales el 9/12/2026. Si una tienda no se pudo confirmar, se enlaza la página
+   oficial de descargas del fabricante o solo la web. */
+const B = [
+  { id: 'modelos', t: 'Modelos y encargos', h: '10:08', sub: 'El mismo encargo en tres asistentes.', h3: [
+    ['ChatGPT', 'OpenAI', 'Redactar un encargo breve y pedir una corrección.', '#10A37F', 'GP', { web: 'https://chatgpt.com', ios: 'https://apps.apple.com/app/chatgpt/id6448311069', android: 'https://play.google.com/store/apps/details?id=com.openai.chatgpt', descargas: 'https://chatgpt.com/download' }],
+    ['Claude', 'Anthropic', 'Comparar la misma ficha con otro modelo.', '#C96442', 'CL', { web: 'https://claude.ai', ios: 'https://apps.apple.com/us/app/claude-by-anthropic/id6473753684', descargas: 'https://claude.com/download' }],
+    ['Gemini', 'Google', 'Probar el encargo con la cuenta de Google.', '#4C6FE0', 'GE', { web: 'https://gemini.google.com' }]
+  ] },
+  { id: 'fuentes', t: 'Investigación y documentación', h: '10:30', sub: 'Preguntar a tus fuentes y abrir la cita.', h3: [
+    ['NotebookLM', 'Google · ahora «Gemini Notebook»', 'Cargar un extracto del manual y comprobar cada cita.', '#3F7D5C', 'NB', { web: 'https://notebooklm.google.com', descargas: 'https://notebook.google/app' }]
+  ] },
+  { id: 'fichas', t: 'Presentaciones, fichas e interactividad', h: '10:52', sub: 'Un mismo caso en tres formatos.', h3: [
+    ['Gamma', '', 'Pasar un esquema a diapositivas y revisar el relleno.', '#6B4FD8', 'GA', { web: 'https://gamma.app', ios: 'https://apps.apple.com/us/app/gamma-app/id6768404578', android: 'https://play.google.com/store/apps/details?id=app.gamma.mobile' }],
+    ['Canva', '', 'Maquetar una ficha y reutilizarla como plantilla.', '#0E8FA3', 'CA', { web: 'https://www.canva.com', descargas: 'https://www.canva.com/download/' }],
+    ['Genially', '', 'Una pregunta con respuesta y consecuencia.', '#E2453C', 'GN', { web: 'https://genially.com' }]
+  ] },
+  { id: 'video', t: 'Imagen, vídeo, voz y accesibilidad', h: '11:20', sub: 'Grabar, poner voz, subtitular y revisar licencias.', h3: [
+    ['OBS Studio', 'gratuito y de código abierto', 'Grabar solo la ventana que quieres enseñar.', '#302E31', 'OB', { escritorio: 'https://obsproject.com/download' }],
+    ['ElevenLabs', '', 'Comparar una voz generada con la tuya.', '#1F1F1F', 'XI', { web: 'https://elevenlabs.io/app' }],
+    ['CapCut', 'nuevo', 'Montar un microvídeo y revisar los subtítulos automáticos.', '#111111', 'CC', { web: 'https://www.capcut.com', escritorio: 'https://www.capcut.com/tools/desktop-video-editor' }],
+    ['Leonardo.Ai', 'nuevo', 'Generar una ilustración y rotularla como generada.', '#7A3FE0', 'LE', { web: 'https://app.leonardo.ai', ios: 'https://apps.apple.com/us/app/leonardo-ai-image-generator/id1662773014', android: 'https://play.google.com/store/apps/details?id=ai.leonardo.leonardo' }]
+  ] },
+  { id: 'organizar', t: 'Organización y reutilización', h: '11:45', sub: 'Un sitio de referencia y un mismo nombre.', h3: [
+    ['Notion', 'plan Free', 'Una ficha por recurso con su estado.', '#2F2F2F', 'NO', { web: 'https://www.notion.com', ios: 'https://apps.apple.com/app/notion-notes-tasks-wikis/id1232780281', android: 'https://play.google.com/store/apps/details?id=notion.id', escritorio: 'https://www.notion.com/desktop' }]
+  ] },
+  { id: 'agentes', t: 'Agentes y automatización', h: '12:58', sub: 'Proyectos y carpetas: decide qué acceso concedes.', h3: [
+    ['ChatGPT', 'proyectos y app de escritorio', 'Un proyecto con tus fuentes; revisa el acceso antes de conectar carpetas.', '#10A37F', 'GP', { web: 'https://chatgpt.com', descargas: 'https://chatgpt.com/download' }],
+    ['Claude', 'app de escritorio', 'Trabajar con una carpeta de prueba, nunca con datos reales.', '#C96442', 'CL', { web: 'https://claude.ai', descargas: 'https://claude.com/download' }]
+  ] },
+  { id: 'bonus', t: 'Para seguir probando', h: 'bonus', sub: 'No las demostramos en la charla. Prueba una con material ficticio.', h3: [
+    ['CapCut', '', 'Edición de vídeo con subtítulos automáticos que hay que revisar.', '#111111', 'CC', { web: 'https://www.capcut.com', escritorio: 'https://www.capcut.com/tools/desktop-video-editor' }],
+    ['Leonardo.Ai', '', 'Imágenes generadas para ilustrar, no para documentar.', '#7A3FE0', 'LE', { web: 'https://app.leonardo.ai', ios: 'https://apps.apple.com/us/app/leonardo-ai-image-generator/id1662773014', android: 'https://play.google.com/store/apps/details?id=ai.leonardo.leonardo' }],
+    ['Perplexity', '', 'Búsqueda en la web con fuentes enlazadas: ábrelas antes de citar.', '#1F7A8C', 'PX', { web: 'https://www.perplexity.ai' }],
+    ['Microsoft Copilot', '', 'El asistente de Microsoft; comprueba si tu centro ya lo ofrece.', '#2A62C9', 'CO', { web: 'https://copilot.microsoft.com', descargas: 'https://copilot.com/download' }],
+    ['Adobe Firefly', '', 'Generar o ampliar imágenes y leer sus condiciones de uso.', '#D7373F', 'FI', { web: 'https://firefly.adobe.com' }],
+    ['Runway', '', 'Vídeo generado a partir de una imagen para un recurso breve.', '#222222', 'RW', { web: 'https://app.runwayml.com', ios: 'https://apps.apple.com/app/runway-ai-video-photo-maker/id1665024375', android: 'https://play.google.com/store/apps/details?id=com.runwayml.prod' }],
+    ['MagicSchool', '', 'Herramientas pensadas para docentes: rúbricas y adaptaciones.', '#5B3CC4', 'MS', { web: 'https://app.magicschool.ai' }],
+    ['Mistral Vibe', 'antes Le Chat', 'Un asistente europeo para comparar el mismo encargo.', '#F26B1D', 'MI', { web: 'https://chat.mistral.ai', ios: 'https://apps.apple.com/us/app/vibe-by-mistral-ex-le-chat/id6740410176', android: 'https://play.google.com/store/apps/details?id=ai.mistral.chat' }]
+  ] }
+];
+const NOM = { web: 'Abrir web', ios: 'iOS', android: 'Android', escritorio: 'Escritorio', descargas: 'Descargas oficiales' };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('nav').innerHTML = B.map((b) => `<a href="#${b.id}">${esc(b.t.split(',')[0])}</a>`).join('');
+document.getElementById('lista').innerHTML = B.map((b) => `
+  <section id="${b.id}"><h2>${esc(b.t)} <span class="mono">${b.h === 'bonus' ? 'Bonus' : b.h}</span></h2><p class="d-sub">${esc(b.sub)}</p>
+  <ul class="d-lista">${b.h3.map((h) => `<li class="d-herr"><span class="d-ico" style="background:${h[3]}" aria-hidden="true">${h[4]}</span>
+    <div><h3>${esc(h[0])}${h[1] ? ` <small>${esc(h[1])}</small>` : ''}</h3><p>${esc(h[2])}</p>
+    <p class="d-enl">${Object.keys(NOM).filter((k) => h[5][k]).map((k) => `<a class="${k}" href="${h[5][k]}" target="_blank" rel="noopener">${NOM[k]}</a>`).join('')}</p></div></li>`).join('')}</ul></section>`).join('') +
+  '<p class="d-pie">Enlaces oficiales comprobados el 9/12/2026. Antes de usarlas con el alumnado, revisa las condiciones del plan, qué datos introduces y la licencia de lo que generes. Los iconos son marcas de color de esta página, no los logotipos de cada herramienta.</p>';
+const marcar = () => { const id = location.hash.slice(1); document.querySelectorAll('.d-nav a').forEach((a) => a.classList.toggle('actual', a.hash === '#' + id)); document.querySelectorAll('main section').forEach((s) => s.classList.toggle('destacada', s.id === id)); };
+addEventListener('hashchange', marcar); marcar();
+if (location.hash) { const s = document.querySelector(location.hash); if (s) s.scrollIntoView(); }
+</script>
+</body>
+</html>

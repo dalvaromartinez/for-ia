@@ -1,0 +1,12 @@
+/* FOR · web pública (directorio y reto). Sin recursos externos. */
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url(fuentes/SpaceGrotesk-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 800; font-display: swap; src: url(fuentes/JetBrainsMono-latin.woff2) format('woff2'); }
+:root { --tinta: #0F1B2A; --tinta-2: #4A5A6B; --linea: #D5DEE6; --fondo: #EEF2F6; --tarjeta: #FFFFFF; --foco: #1677A6; --foco-osc: #0D5378; --foco-tinte: #E1F1F8; --ambar: #F0B03C; --noche: #0B1724; --cian: #8FD6F2; --ok: #1E6B3A; --mal: #A33A2B;
+  --lectura: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--lectura); color: var(--tinta); background: var(--fondo); line-height: 1.4; }
+a { color: inherit; }
+.mono { font-family: var(--mono); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; } }
