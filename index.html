@@ -31,6 +31,15 @@
   .d-enl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .d-enl a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 10px; border: 1px solid var(--linea); font-size: 14px; font-weight: 600; text-decoration: none; background: #F7FAFC; }
   .d-enl a.web { background: var(--foco); border-color: var(--foco); color: #FFFFFF; }
+  .d-tut { margin-top: 12px; display: grid; gap: 8px; }
+  .d-tut .mini { position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #0F1B2A; }
+  .d-tut .mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .d-tut .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 44px; transform: translate(-50%, -50%); border-radius: 12px; background: rgba(15, 27, 42, .82); }
+  .d-tut .play::after { content: ""; position: absolute; left: 26px; top: 13px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #FFFFFF; }
+  .d-tut .tit { display: grid; gap: 1px; } .d-tut .tit b { font-size: 15px; color: var(--tinta); line-height: 1.3; } .d-tut .tit span { font-size: 13px; color: var(--tinta-2); }
+  .d-tut .boton { min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #C4302B; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .d-herr.destacada { border-color: var(--foco); box-shadow: 0 0 0 3px var(--foco-tinte); scroll-margin-top: 64px; }
+  .d-herr { scroll-margin-top: 64px; }
   .d-pie { margin-top: 28px; font-size: 13px; color: var(--tinta-2); }
 </style>
 </head>
@@ -66,7 +75,7 @@ const B = [
     ['Leonardo.Ai', 'nuevo', 'Generar una ilustración y rotularla como generada.', '#7A3FE0', 'LE', { web: 'https://app.leonardo.ai', ios: 'https://apps.apple.com/us/app/leonardo-ai-image-generator/id1662773014', android: 'https://play.google.com/store/apps/details?id=ai.leonardo.leonardo' }]
   ] },
   { id: 'organizar', t: 'Organización y reutilización', h: '11:45', sub: 'Un sitio de referencia y un mismo nombre.', h3: [
-    ['Notion', 'plan Free', 'Una ficha por recurso con su estado.', '#2F2F2F', 'NO', { web: 'https://www.notion.com', ios: 'https://apps.apple.com/app/notion-notes-tasks-wikis/id1232780281', android: 'https://play.google.com/store/apps/details?id=notion.id', escritorio: 'https://www.notion.com/desktop' }]
+    ['Notion', 'plan Free', 'Una ficha por recurso con su estado.', '#2F2F2F', 'NO', { web: 'https://www.notion.com', ios: 'https://apps.apple.com/app/notion-notes-tasks-wikis/id1232780281', android: 'https://play.google.com/store/apps/details?id=notion.id', escritorio: 'https://www.notion.com/desktop' }, { id: 'notion', tutorial: { url: 'https://www.youtube.com/watch?v=dkxwZ-RQQg8', mini: 'https://i.ytimg.com/vi/dkxwZ-RQQg8/maxresdefault.jpg', reserva: 'https://i.ytimg.com/vi/dkxwZ-RQQg8/hqdefault.jpg', titulo: 'Notion para docentes: organiza tus clases, recursos y tareas', canal: 'CyL Digital' } }]
   ] },
   { id: 'agentes', t: 'Agentes y automatización', h: '12:58', sub: 'Proyectos y carpetas: decide qué acceso concedes.', h3: [
     ['ChatGPT', 'proyectos y app de escritorio', 'Un proyecto con tus fuentes; revisa el acceso antes de conectar carpetas.', '#10A37F', 'GP', { web: 'https://chatgpt.com', descargas: 'https://chatgpt.com/download' }],
@@ -83,16 +92,21 @@ const B = [
     ['Mistral Vibe', 'antes Le Chat', 'Un asistente europeo para comparar el mismo encargo.', '#F26B1D', 'MI', { web: 'https://chat.mistral.ai', ios: 'https://apps.apple.com/us/app/vibe-by-mistral-ex-le-chat/id6740410176', android: 'https://play.google.com/store/apps/details?id=ai.mistral.chat' }]
   ] }
 ];
+// Tutorial en vídeo: miniatura oficial de YouTube como enlace y botón. Se abre en YouTube (app o navegador); nada se reproduce aquí.
+const tutorial = (t) => `<div class="d-tut"><a class="mini" href="${t.url}" target="_blank" rel="noopener" aria-label="Ver en YouTube: ${esc(t.titulo)}"><img src="${t.mini}" onerror="this.onerror=null;this.src='${t.reserva}'" alt="" width="1280" height="720" decoding="async"><span class="play" aria-hidden="true"></span></a>
+  <p class="tit"><b>Tutorial · ${esc(t.titulo)}</b><span>Vídeo de ${esc(t.canal)} en YouTube</span></p>
+  <a class="boton" href="${t.url}" target="_blank" rel="noopener">Ver tutorial en YouTube</a></div>`;
 const NOM = { web: 'Abrir web', ios: 'iOS', android: 'Android', escritorio: 'Escritorio', descargas: 'Descargas oficiales' };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.getElementById('nav').innerHTML = B.map((b) => `<a href="#${b.id}">${esc(b.t.split(',')[0])}</a>`).join('');
 document.getElementById('lista').innerHTML = B.map((b) => `
   <section id="${b.id}"><h2>${esc(b.t)} <span class="mono">${b.h === 'bonus' ? 'Bonus' : b.h}</span></h2><p class="d-sub">${esc(b.sub)}</p>
-  <ul class="d-lista">${b.h3.map((h) => `<li class="d-herr"><span class="d-ico" style="background:${h[3]}" aria-hidden="true">${h[4]}</span>
+  <ul class="d-lista">${b.h3.map((h) => `<li class="d-herr"${h[6] && h[6].id ? ` id="${h[6].id}"` : ''}><span class="d-ico" style="background:${h[3]}" aria-hidden="true">${h[4]}</span>
     <div><h3>${esc(h[0])}${h[1] ? ` <small>${esc(h[1])}</small>` : ''}</h3><p>${esc(h[2])}</p>
-    <p class="d-enl">${Object.keys(NOM).filter((k) => h[5][k]).map((k) => `<a class="${k}" href="${h[5][k]}" target="_blank" rel="noopener">${NOM[k]}</a>`).join('')}</p></div></li>`).join('')}</ul></section>`).join('') +
+    <p class="d-enl">${Object.keys(NOM).filter((k) => h[5][k]).map((k) => `<a class="${k}" href="${h[5][k]}" target="_blank" rel="noopener">${NOM[k]}</a>`).join('')}</p>${h[6] && h[6].tutorial ? tutorial(h[6].tutorial) : ''}</div></li>`).join('')}</ul></section>`).join('') +
   '<p class="d-pie">Enlaces oficiales comprobados el 9/12/2026. Antes de usarlas con el alumnado, revisa las condiciones del plan, qué datos introduces y la licencia de lo que generes. Los iconos son marcas de color de esta página, no los logotipos de cada herramienta.</p>';
-const marcar = () => { const id = location.hash.slice(1); document.querySelectorAll('.d-nav a').forEach((a) => a.classList.toggle('actual', a.hash === '#' + id)); document.querySelectorAll('main section').forEach((s) => s.classList.toggle('destacada', s.id === id)); };
+// #seccion resalta el bloque; #ficha (p. ej. #notion) resalta la ficha y su bloque.
+const marcar = () => { const el = location.hash ? document.getElementById(location.hash.slice(1)) : null; const sec = el ? el.closest("section") : null; document.querySelectorAll(".d-nav a").forEach((a) => a.classList.toggle("actual", !!sec && a.hash === "#" + sec.id)); document.querySelectorAll("main section").forEach((s) => s.classList.toggle("destacada", s === sec)); document.querySelectorAll(".d-herr").forEach((h) => h.classList.toggle("destacada", h === el)); };
 addEventListener('hashchange', marcar); marcar();
 if (location.hash) { const s = document.querySelector(location.hash); if (s) s.scrollIntoView(); }
 </script>
